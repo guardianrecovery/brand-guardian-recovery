@@ -186,6 +186,14 @@ var FACS = [
     "Guardian Recovery - Portland Addiction Center",
   ],
   [
+    "Bishop Health",
+    "S. Portland, ME",
+    "New England",
+    "MH PHP, MH IOP, MH OP, Virtual Adol IOP",
+    false,
+    "Bishop Health",
+  ],
+  [
     "Bishop Health - Bangor",
     "Bangor, ME",
     "New England",
@@ -3403,6 +3411,11 @@ export default function App() {
                 "GR - Plymouth House",
                 "Plymouth, NH",
                 "Detox, Res, PHP, Virtual",
+              ],
+              [
+                "Bishop Health",
+                "South Portland, ME",
+                "MH PHP, MH IOP, MH OP, Virtual Adol IOP",
               ],
               [
                 "Bishop Health - Bangor",
