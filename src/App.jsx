@@ -742,11 +742,19 @@ function Bt(props) {
   );
 }
 
+// Shared column widths so the Brand Architecture facility tables line up
+var FAC_COLS = ["40%", "22%", "38%"];
+
 function Tb(props) {
   return (
     <div style={{ overflowX: "auto", marginBottom: 16 }}>
       <table
-        style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}
+        style={{
+          width: "100%",
+          borderCollapse: "collapse",
+          fontSize: 13,
+          tableLayout: props.w ? "fixed" : "auto",
+        }}
       >
         <thead>
           <tr>
@@ -755,6 +763,7 @@ function Tb(props) {
                 <th
                   key={i}
                   style={{
+                    width: props.w ? props.w[i] : undefined,
                     textAlign: "left",
                     padding: "8px 10px",
                     borderBottom: "2px solid " + C.gla,
@@ -3309,6 +3318,7 @@ export default function App() {
           <H4>Florida</H4>
           <Tb
             h={["Facility", "City", "Services"]}
+            w={FAC_COLS}
             r={[
               [
                 "GR - Immersion Residential",
@@ -3325,6 +3335,7 @@ export default function App() {
           <H4>New Jersey</H4>
           <Tb
             h={["Facility", "City", "Services"]}
+            w={FAC_COLS}
             r={[
               [
                 "GR - Princeton Detox & Recovery Center",
@@ -3371,6 +3382,7 @@ export default function App() {
           <H4>New England</H4>
           <Tb
             h={["Facility", "City", "Services"]}
+            w={FAC_COLS}
             r={[
               [
                 "GR - Pine Tree",
@@ -3402,6 +3414,7 @@ export default function App() {
           <H4>Wisconsin</H4>
           <Tb
             h={["Facility", "City", "Services"]}
+            w={FAC_COLS}
             r={[
               [
                 "GR - Wisconsin",
@@ -3413,6 +3426,7 @@ export default function App() {
           <H4>Colorado, Texas, Virtual</H4>
           <Tb
             h={["Facility", "Location", "Services"]}
+            w={FAC_COLS}
             r={[
               [
                 "GR - CuraWest",
