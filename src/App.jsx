@@ -4557,9 +4557,12 @@ export default function App() {
               {
                 label: "Sunrise Icon",
                 note: "Primary standalone mark",
-                img: img("icons/sunrise.svg"),
+                // Matches the logo mark: Gambodge sun and chevron in a
+                // Midnight ring.
+                img: img("icons/sunrise-gambodge.svg"),
                 slug: "sunrise",
-                bg: C.smo,
+                bg: C.fro,
+                ring: C.mid,
               },
               {
                 label: "Sunrise (Gambodge)",
@@ -4594,6 +4597,8 @@ export default function App() {
                       height: 56,
                       borderRadius: "50%",
                       background: i.bg,
+                      border: i.ring ? "3px solid " + i.ring : undefined,
+                      boxSizing: "border-box",
                       margin: "0 auto 8px",
                       display: "flex",
                       alignItems: "center",
