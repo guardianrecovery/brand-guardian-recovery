@@ -7,7 +7,7 @@ Session-to-session handoff log. **Read this at the start of every session** (aft
 
 ## Current State (keep this section current — overwrite, don't append)
 
-**Last updated:** 2026-11-27
+**Last updated:** 2026-12-02
 
 - **Hosting:** Cloudflare Workers (static assets), Guardian Recovery account (`693ba284ff035a8f489710a0d8025f6c`), worker `brand-guardian-recovery`, custom domain `brand.guardianrecovery.com`. Config in `wrangler.jsonc`; `workers.dev` and preview URLs are off. Deploy by hand with `npm run deploy` (needs `wrangler login`). Moved off the DigitalOcean server (`159.65.217.5`) on 2026-11-25; that server is untouched and can be retired. Rollback: recreate the proxied A record `brand` → `159.65.217.5` and remove the Worker custom domain.
 - **CI/CD:** Workers Builds connected 2026-11-25 (Workers & Pages → `brand-guardian-recovery` → Settings → Builds): repo `guardianrecovery/brand-guardian-recovery`, branch `main`, root `/`, build `npm run build`, deploy `npx wrangler deploy`, build variable `NODE_VERSION=22`. Merging to `main` deploys to brand.guardianrecovery.com. Previews are on (`npx wrangler preview` for other branches), which uses build minutes; turn off in the Builds settings if unwanted.
@@ -32,14 +32,14 @@ Session-to-session handoff log. **Read this at the start of every session** (aft
 - **Copy lives in two places.** Brand copy in `src/App.jsx` is duplicated in the downloadable `public/assets/brand-guidelines-v2.md` (served via `GUIDE_MD` in `src/links.js`). Update both when changing copy.
 
 ### In Progress
-- **UI edits** on branch `ui-edits-2026-11-27` — pushed, PR #13 open as of 2026-11-27. Merging deploys to the live site. See session log.
+- **UI edits** on branch `ui-edits-2026-12-01` — pushed, PR open as of 2026-12-02. Merging deploys to the live site. See session log.
 - See the handoff section "Executive Resources gate" at the bottom for the next task after that.
 
 ### Next Up / Backlog
 - **Service line icon artwork.** Tiles are hidden behind `SHOW_SERVICE_LINE_ICONS = false` in `src/App.jsx`. When real icons exist: replace the files in `src/assets/icons/` (`icon-sud`, `icon-mh`, `icon-adol`, `icon-virtual`), set the flag to `true`, restore the icon list in `brand-guidelines-v2.md`, and consider darkening the Mental Health / Adolescent tile titles (low contrast).
 
 ### Open Questions / Decisions Pending
-- **18th location / state count:** 17 facilities are open (`FACS`). The 18th is in Kenosha, WI, coming online soon, so copy says 18 (user's call, 2026-11-22). Kenosha is in the Brand Architecture tables as "GR - Wisconsin" under a new Wisconsin heading (2026-11-23) but not yet in `FACS` or `REGIONS`. When it opens: add it there (logo, letterhead, region), and decide whether "six states" becomes seven — Wisconsin isn't in any state list yet.
+- **18th location / state count:** Kenosha, WI ("GR - Wisconsin") was added to `FACS` and `REGIONS` on 2026-12-01 (user's call). Still missing: Wisconsin logo files (`fac-wisconsin*.svg`; the lockup card shows a text placeholder), letterhead links, `brand-guidelines-v2.md` facility lists, and whether "six states" becomes seven.
 
 ---
 
@@ -56,6 +56,17 @@ Template — copy this for each new session:
 **Verification:** lint / build / browser check results
 **Left unfinished / next steps:** anything the next session must pick up
 -->
+
+### 2026-12-01 — 4-across logo grid, dropdown heights, Wisconsin facility
+**Goal:** UI edits on branch `ui-edits-2026-12-01`.
+**Changes** (all `src/App.jsx`):
+- `lg3` grid: new 4-column breakpoint at 1600px+ (3 at 1200px+, 2 default, 1 on phones).
+- Format dropdowns in `LogoDownload`, `IconDownload` and `FacilityLockupCard` are 33px tall to match the Download button. `LogoGrid` toolbar row uses `alignItems: "stretch"` so the dropdown and filter chips are both 24px (dividers keep `alignSelf: "center"`).
+- `REGIONS`: added "Wisconsin" (after New England). `FACS`: added "Wisconsin", Kenosha, WI, services copied from the Brand Architecture table.
+- Facility Collateral `CollateralNav` now skips regions with no facilities — `SubCollateral` crashes on an empty item list.
+**Decisions:** 1600px chosen for 4 across so cards stay about 300px wide next to the 290px sidebar.
+**Verification:** `npm run build` passes. Browser: 4 columns at 1700px; all dropdown heights measured; every Wisconsin button clicked with no console errors. Lint not run (no lint setup).
+**Left unfinished / next steps:** Review and merge the PR. Wisconsin logo files and letterhead are still needed.
 
 ### 2026-11-27 — Logo grid, STEM warning, pattern tiles, web and email examples
 **Goal:** UI edits on branch `ui-edits-2026-11-27`.
