@@ -202,6 +202,14 @@ var FACS = [
     "Bishop Health - Bangor",
   ],
   [
+    "Wisconsin",
+    "Kenosha, WI",
+    "Wisconsin",
+    "IOP, Virtual Detox (coming soon), Residential (coming soon)",
+    true,
+    "Guardian Recovery - Wisconsin",
+  ],
+  [
     "CuraWest",
     "Denver, CO",
     "Colorado",
@@ -264,6 +272,7 @@ var REGIONS = [
   "Florida",
   "New Jersey",
   "New England",
+  "Wisconsin",
   "Colorado",
   "Texas",
   "Virtual",
@@ -1323,6 +1332,8 @@ function LogoDownload(props) {
               background: C.fro,
               cursor: "pointer",
               outline: "none",
+              height: 33,
+              boxSizing: "border-box",
             }}
           >
             {fmts.map(function (f) {
@@ -1369,6 +1380,8 @@ function IconDownload(props) {
           background: C.fro,
           cursor: "pointer",
           outline: "none",
+          height: 33,
+          boxSizing: "border-box",
         }}
       >
         {fmts.map(function (f) {
@@ -1464,7 +1477,7 @@ function LogoGrid(props) {
         style={{
           display: "flex",
           gap: 16,
-          alignItems: "center",
+          alignItems: "stretch",
           marginBottom: 14,
           flexWrap: "wrap",
         }}
@@ -1473,12 +1486,26 @@ function LogoGrid(props) {
           {chip("Horizontal", "horizontal", orient, setO)}
           {chip("Vertical", "vertical", orient, setO)}
         </div>
-        <div style={{ width: 1, height: 20, background: C.gla }} />
+        <div
+          style={{
+            width: 1,
+            height: 20,
+            alignSelf: "center",
+            background: C.gla,
+          }}
+        />
         <div style={{ display: "flex", gap: 4 }}>
           {chip("Full color", "color", cmode, setC)}
           {chip("Inverted", "inverted", cmode, setC)}
         </div>
-        <div style={{ width: 1, height: 20, background: C.gla }} />
+        <div
+          style={{
+            width: 1,
+            height: 20,
+            alignSelf: "center",
+            background: C.gla,
+          }}
+        />
         <select
           value={activeFmt}
           onChange={function (e) {
@@ -1678,59 +1705,76 @@ function FacilityLockupCard(props) {
             {props.sub}
           </div>
         )}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            gap: 4,
-            flexWrap: "wrap",
-            marginBottom: 6,
-          }}
-        >
-          {chip("Horizontal", "horizontal", orient, setO)}
-          {chip("Vertical", "vertical", orient, setO)}
-        </div>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            gap: 4,
-            flexWrap: "wrap",
-            marginBottom: 8,
-          }}
-        >
-          {chip("Full color", "color", cmode, setC)}
-          {chip("Inverted", "inverted", cmode, setC)}
-        </div>
-        <div style={{ marginBottom: 8 }}>
-          <select
-            value={activeFmt}
-            onChange={function (e) {
-              setFmt(e.target.value);
-            }}
+        {props.comingSoon ? (
+          <div
             style={{
-              fontSize: 11,
-              padding: "4px 6px",
-              borderRadius: 5,
-              border: "1px solid " + C.gla,
-              color: C.mid,
-              background: C.fro,
-              cursor: "pointer",
-              outline: "none",
-              width: "100%",
-              maxWidth: 180,
+              fontSize: 12,
+              fontWeight: 500,
+              color: C.cav,
+              padding: "10px 0 4px",
             }}
           >
-            {fmts.map(function (f) {
-              return (
-                <option key={f} value={f}>
-                  {f}
-                </option>
-              );
-            })}
-          </select>
-        </div>
-        <Bt href={dlHref}>Download {activeFmt}</Bt>
+            Assets coming soon
+          </div>
+        ) : (
+          <>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                gap: 4,
+                flexWrap: "wrap",
+                marginBottom: 6,
+              }}
+            >
+              {chip("Horizontal", "horizontal", orient, setO)}
+              {chip("Vertical", "vertical", orient, setO)}
+            </div>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                gap: 4,
+                flexWrap: "wrap",
+                marginBottom: 8,
+              }}
+            >
+              {chip("Full color", "color", cmode, setC)}
+              {chip("Inverted", "inverted", cmode, setC)}
+            </div>
+            <div style={{ marginBottom: 8 }}>
+              <select
+                value={activeFmt}
+                onChange={function (e) {
+                  setFmt(e.target.value);
+                }}
+                style={{
+                  fontSize: 11,
+                  padding: "4px 6px",
+                  borderRadius: 5,
+                  border: "1px solid " + C.gla,
+                  color: C.mid,
+                  background: C.fro,
+                  cursor: "pointer",
+                  outline: "none",
+                  width: "100%",
+                  maxWidth: 180,
+                  height: 33,
+                  boxSizing: "border-box",
+                }}
+              >
+                {fmts.map(function (f) {
+                  return (
+                    <option key={f} value={f}>
+                      {f}
+                    </option>
+                  );
+                })}
+              </select>
+            </div>
+            <Bt href={dlHref}>Download {activeFmt}</Bt>
+          </>
+        )}
       </div>
     </div>
   );
@@ -2703,7 +2747,7 @@ export default function App() {
           </div>
         </div>
       )}
-      <style>{`@media(min-width:800px){.sd{display:block!important}.hb{display:none!important}.mc{margin-left:290px!important}}.mc p,.mc li,.mc blockquote,.mc .tx{max-width:75ch}.mc .bx{width:fit-content;max-width:100%;box-sizing:border-box}.mc .row>.bx{flex:0 0 100%;max-width:fit-content}@media(max-width:599px){.mc .pg{grid-template-columns:repeat(2,1fr)!important}.mc .ts{flex-wrap:wrap;row-gap:6px!important}.mc .ts>div:nth-child(2){order:3;flex:0 0 100%!important;min-width:0}.mc .ts>div:nth-child(3){flex:1 1 0!important;min-width:0!important}}@media(max-width:799px){.sd{display:none!important}}.mc .lg3{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}.mc .lg3>*{min-width:0!important}@media(min-width:1200px){.mc .lg3{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:599px){.mc .lg3{grid-template-columns:minmax(0,1fr)}}`}</style>
+      <style>{`@media(min-width:800px){.sd{display:block!important}.hb{display:none!important}.mc{margin-left:290px!important}}.mc p,.mc li,.mc blockquote,.mc .tx{max-width:75ch}.mc .bx{width:fit-content;max-width:100%;box-sizing:border-box}.mc .row>.bx{flex:0 0 100%;max-width:fit-content}@media(max-width:599px){.mc .pg{grid-template-columns:repeat(2,1fr)!important}.mc .ts{flex-wrap:wrap;row-gap:6px!important}.mc .ts>div:nth-child(2){order:3;flex:0 0 100%!important;min-width:0}.mc .ts>div:nth-child(3){flex:1 1 0!important;min-width:0!important}}@media(max-width:799px){.sd{display:none!important}}.mc .lg3{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}.mc .lg3>*{min-width:0!important}@media(min-width:1200px){.mc .lg3{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1600px){.mc .lg3{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:599px){.mc .lg3{grid-template-columns:minmax(0,1fr)}}`}</style>
       <div className="sd" style={{ display: "none" }}>
         {nav(false)}
       </div>
@@ -3987,6 +4031,7 @@ export default function App() {
                   label={f[0]}
                   sub={f[1]}
                   slug={slugify(f[0])}
+                  comingSoon={f[0] === "Wisconsin"}
                 />
               );
             })}
@@ -4555,9 +4600,12 @@ export default function App() {
               {
                 label: "Sunrise Icon",
                 note: "Primary standalone mark",
-                img: img("icons/sunrise.svg"),
+                // Matches the logo mark: Gambodge sun and chevron in a
+                // Midnight ring.
+                img: img("icons/sunrise-gambodge.svg"),
                 slug: "sunrise",
-                bg: C.smo,
+                bg: C.fro,
+                ring: C.mid,
               },
               {
                 label: "Sunrise (Gambodge)",
@@ -4592,6 +4640,8 @@ export default function App() {
                       height: 56,
                       borderRadius: "50%",
                       background: i.bg,
+                      border: i.ring ? "3px solid " + i.ring : undefined,
+                      boxSizing: "border-box",
                       margin: "0 auto 8px",
                       display: "flex",
                       alignItems: "center",
@@ -5363,7 +5413,14 @@ export default function App() {
           <P>Select a region then a facility to browse available collateral.</P>
           <CollateralNav
             categories={REGIONS.filter(function (r) {
-              return r !== "All";
+              // Skip regions with no facilities yet (e.g. Wisconsin) —
+              // SubCollateral needs at least one item.
+              return (
+                r !== "All" &&
+                FACS.some(function (f) {
+                  return f[2] === r;
+                })
+              );
             }).map(function (region) {
               var facilities = FACS.filter(function (f) {
                 return f[2] === region;
