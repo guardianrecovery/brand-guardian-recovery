@@ -1688,61 +1688,76 @@ function FacilityLockupCard(props) {
             {props.sub}
           </div>
         )}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            gap: 4,
-            flexWrap: "wrap",
-            marginBottom: 6,
-          }}
-        >
-          {chip("Horizontal", "horizontal", orient, setO)}
-          {chip("Vertical", "vertical", orient, setO)}
-        </div>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            gap: 4,
-            flexWrap: "wrap",
-            marginBottom: 8,
-          }}
-        >
-          {chip("Full color", "color", cmode, setC)}
-          {chip("Inverted", "inverted", cmode, setC)}
-        </div>
-        <div style={{ marginBottom: 8 }}>
-          <select
-            value={activeFmt}
-            onChange={function (e) {
-              setFmt(e.target.value);
-            }}
+        {props.comingSoon ? (
+          <div
             style={{
-              fontSize: 11,
-              padding: "4px 6px",
-              borderRadius: 5,
-              border: "1px solid " + C.gla,
-              color: C.mid,
-              background: C.fro,
-              cursor: "pointer",
-              outline: "none",
-              width: "100%",
-              maxWidth: 180,
-              height: 33,
-              boxSizing: "border-box",
+              fontSize: 12,
+              fontWeight: 500,
+              color: C.cav,
+              padding: "10px 0 4px",
             }}
           >
-            {fmts.map(function (f) {
-              return (
-                <option key={f} value={f}>
-                  {f}
-                </option>
-              );
-            })}
-          </select>
-        </div>
-        <Bt href={dlHref}>Download {activeFmt}</Bt>
+            Assets coming soon
+          </div>
+        ) : (
+          <>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                gap: 4,
+                flexWrap: "wrap",
+                marginBottom: 6,
+              }}
+            >
+              {chip("Horizontal", "horizontal", orient, setO)}
+              {chip("Vertical", "vertical", orient, setO)}
+            </div>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                gap: 4,
+                flexWrap: "wrap",
+                marginBottom: 8,
+              }}
+            >
+              {chip("Full color", "color", cmode, setC)}
+              {chip("Inverted", "inverted", cmode, setC)}
+            </div>
+            <div style={{ marginBottom: 8 }}>
+              <select
+                value={activeFmt}
+                onChange={function (e) {
+                  setFmt(e.target.value);
+                }}
+                style={{
+                  fontSize: 11,
+                  padding: "4px 6px",
+                  borderRadius: 5,
+                  border: "1px solid " + C.gla,
+                  color: C.mid,
+                  background: C.fro,
+                  cursor: "pointer",
+                  outline: "none",
+                  width: "100%",
+                  maxWidth: 180,
+                  height: 33,
+                  boxSizing: "border-box",
+                }}
+              >
+                {fmts.map(function (f) {
+                  return (
+                    <option key={f} value={f}>
+                      {f}
+                    </option>
+                  );
+                })}
+              </select>
+            </div>
+            <Bt href={dlHref}>Download {activeFmt}</Bt>
+          </>
+        )}
       </div>
     </div>
   );
@@ -3989,6 +4004,7 @@ export default function App() {
                   label={f[0]}
                   sub={f[1]}
                   slug={slugify(f[0])}
+                  comingSoon={f[0] === "Wisconsin"}
                 />
               );
             })}
