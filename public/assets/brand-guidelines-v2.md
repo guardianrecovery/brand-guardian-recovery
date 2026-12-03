@@ -203,6 +203,7 @@ Subsequent references may use the facility name alone once Guardian Recovery con
 | GR - Portland Psychiatry & Counseling | South Portland, ME | MH PHP, MH IOP, Virtual |
 | GR - Portland Addiction Center | Westbrook, ME | Residential Supportive Housing |
 | GR - Plymouth House | Plymouth, NH | Detox, Res, PHP, Virtual |
+| Bishop Health | South Portland, ME | MH PHP, MH IOP, MH OP, Virtual Adol IOP |
 | Bishop Health - Bangor | Bangor, ME | MH IOP, Virtual |
 
 #### Wisconsin

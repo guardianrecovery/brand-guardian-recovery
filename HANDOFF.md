@@ -57,6 +57,15 @@ Template — copy this for each new session:
 **Left unfinished / next steps:** anything the next session must pick up
 -->
 
+### 2026-12-02 — Facility table columns aligned; Bishop Health (South Portland) added
+**Goal:** Brand Architecture facility tables had different column positions per region (most visible on the new Wisconsin table).
+**Changes:**
+- `src/App.jsx` — `Tb` takes an optional `w` prop (array of column widths; switches the table to `table-layout: fixed`). New `FAC_COLS` (40% / 22% / 38%) passed to the five facility tables. Other tables unchanged.
+- `src/App.jsx` and `public/assets/brand-guidelines-v2.md` — New England table: new row "Bishop Health", "South Portland, ME", "MH PHP, MH IOP, MH OP, Virtual Adol IOP", above Bishop Health - Bangor. No GR prefix (user's call). `FACS`: matching New England entry, `hasGRPrefix` false.
+**Decisions:** User confirmed Bishop Health (South Portland) is separate from GR - Portland Psychiatry & Counseling, so that row stays. Location counts not changed.
+**Verification:** `npm run build` passes; column positions measured identical across the five tables at 1500px and 390px widths.
+**Left unfinished / next steps:** Review and merge the PR (merging deploys it live).
+
 ### 2026-12-01 — 4-across logo grid, dropdown heights, Wisconsin facility
 **Goal:** UI edits on branch `ui-edits-2026-12-01`.
 **Changes** (all `src/App.jsx`):
