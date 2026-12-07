@@ -4668,7 +4668,7 @@ export default function App() {
                   <div style={{ fontSize: 10, color: C.bat, marginBottom: 8 }}>
                     {i.note}
                   </div>
-                  <IconDownload ac={C.gam} slug={i.slug} />
+                  <IconDownload slug={i.slug} />
                 </div>
               );
             })}
