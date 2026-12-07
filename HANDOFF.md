@@ -7,7 +7,7 @@ Session-to-session handoff log. **Read this at the start of every session** (aft
 
 ## Current State (keep this section current — overwrite, don't append)
 
-**Last updated:** 2026-12-02
+**Last updated:** 2026-12-07
 
 - **Hosting:** Cloudflare Workers (static assets), Guardian Recovery account (`693ba284ff035a8f489710a0d8025f6c`), worker `brand-guardian-recovery`, custom domain `brand.guardianrecovery.com`. Config in `wrangler.jsonc`; `workers.dev` and preview URLs are off. Deploy by hand with `npm run deploy` (needs `wrangler login`). Moved off the DigitalOcean server (`159.65.217.5`) on 2026-11-25; that server is untouched and can be retired. Rollback: recreate the proxied A record `brand` → `159.65.217.5` and remove the Worker custom domain.
 - **CI/CD:** Workers Builds connected 2026-11-25 (Workers & Pages → `brand-guardian-recovery` → Settings → Builds): repo `guardianrecovery/brand-guardian-recovery`, branch `main`, root `/`, build `npm run build`, deploy `npx wrangler deploy`, build variable `NODE_VERSION=22`. Merging to `main` deploys to brand.guardianrecovery.com. Previews are on (`npx wrangler preview` for other branches), which uses build minutes; turn off in the Builds settings if unwanted.
@@ -32,10 +32,11 @@ Session-to-session handoff log. **Read this at the start of every session** (aft
 - **Copy lives in two places.** Brand copy in `src/App.jsx` is duplicated in the downloadable `public/assets/brand-guidelines-v2.md` (served via `GUIDE_MD` in `src/links.js`). Update both when changing copy.
 
 ### In Progress
-- **UI edits** on branch `ui-edits-2026-12-01` — pushed, PR open as of 2026-12-02. Merging deploys to the live site. See session log.
+- **Master Brand icon links** on branch `ui-edits-2026-12-01` — PR opened 2026-12-07 (the earlier PR #14 from this branch is merged). Merging deploys to the live site. See session log.
 - See the handoff section "Executive Resources gate" at the bottom for the next task after that.
 
 ### Next Up / Backlog
+- **Missing logo links** (`src/links.js` `LOGOS`): Virtual Counseling horizontal full-color Vector Print + Print; all Bishop Health (South Portland), Bishop Health - Bangor and Wisconsin lockups.
 - **Service line icon artwork.** Tiles are hidden behind `SHOW_SERVICE_LINE_ICONS = false` in `src/App.jsx`. When real icons exist: replace the files in `src/assets/icons/` (`icon-sud`, `icon-mh`, `icon-adol`, `icon-virtual`), set the flag to `true`, restore the icon list in `brand-guidelines-v2.md`, and consider darkening the Mental Health / Adolescent tile titles (low contrast).
 
 ### Open Questions / Decisions Pending
@@ -56,6 +57,15 @@ Template — copy this for each new session:
 **Verification:** lint / build / browser check results
 **Left unfinished / next steps:** anything the next session must pick up
 -->
+
+### 2026-12-07 — Master Brand icon download links; icon dropdown color
+**Goal:** Wire up downloads for the three Master Brand icons and fix their yellow format dropdowns.
+**Changes:**
+- `src/links.js` — `ICONS` filled in for `sunrise`, `sunrise-gambodge`, `sunrise-frost` (all 5 formats each, Drive share links).
+- `src/App.jsx` — Master Brand Icons no longer pass `ac={C.gam}` to `IconDownload`, so their dropdowns match the logo dropdowns (navy text, light border). Service-line icons still pass their accent color.
+**Decisions:** Only the Master Brand icons were changed; service-line icon dropdowns keep their accent colors.
+**Verification:** `npm run build` passes. In the browser, all 15 icon formats resolve to direct-download URLs, and every format dropdown on the page has the same color.
+**Left unfinished / next steps:** Logo link audit (same session) found these gaps in `LOGOS`: `logo-virtual-counseling` (horizontal, full color) is missing `vector-print` and `print`; `fac-bishop-health*`, `fac-bishop-health-bangor*` and `fac-wisconsin*` have no links at all. Primary logos are complete.
 
 ### 2026-12-02 — Facility table columns aligned; Bishop Health (South Portland) added
 **Goal:** Brand Architecture facility tables had different column positions per region (most visible on the new Wisconsin table).

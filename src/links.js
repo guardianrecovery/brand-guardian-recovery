@@ -873,7 +873,29 @@ export var LOGOS = {
 // Structure: ICONS[slug][format] = url
 // Formats: vector-web, web, web-no-bg, vector-print, print
 
-export var ICONS = {}
+export var ICONS = {
+  'sunrise': {
+    'vector-web': 'https://drive.google.com/file/d/1xpLsRFVaogM0PkkmI2ghod0ugEBCLhgP/view?usp=drive_link',
+    web: 'https://drive.google.com/file/d/16HzC2nSvDVJMjLaby_QvQ5fcsj8M-JFT/view?usp=drive_link',
+    'web-no-bg': 'https://drive.google.com/file/d/1tKGNexL_IHb2Jp60Gzad9KTXAk2FUJbs/view?usp=drive_link',
+    'vector-print': 'https://drive.google.com/file/d/1qfTw9aG9OkeDALF9686dig_0W7KFnFgE/view?usp=drive_link',
+    print: 'https://drive.google.com/file/d/1OvYHhsd6yj2n0QfSjODsWn1w_CI01Q2U/view?usp=drive_link',
+  },
+  'sunrise-gambodge': {
+    'vector-web': 'https://drive.google.com/file/d/1F2nNzfRLHldFkmMOfXFR8RuV36DS4NDu/view?usp=drive_link',
+    web: 'https://drive.google.com/file/d/14exw22K5lxKKYAw6azjA5J357WvouTNn/view?usp=drive_link',
+    'web-no-bg': 'https://drive.google.com/file/d/1obvL6VQifM1_seSYpKGvnZuV72yB6edO/view?usp=drive_link',
+    'vector-print': 'https://drive.google.com/file/d/1C7h0Nwt1z2BEvfGnF3eL23uqp3A-ZfFL/view?usp=drive_link',
+    print: 'https://drive.google.com/file/d/1yv-mR9aHCbGQp6pN-RF6Hp8a7uAftw9Z/view?usp=drive_link',
+  },
+  'sunrise-frost': {
+    'vector-web': 'https://drive.google.com/file/d/1C2abfpaF3k2JbdRBNLeyyHlL5XJQWkWn/view?usp=drive_link',
+    web: 'https://drive.google.com/file/d/1pR_FfR4Q_TPhKI8fEon9-inS8fAeja9T/view?usp=drive_link',
+    'web-no-bg': 'https://drive.google.com/file/d/1F821P_kRVdpejWtZP0vzTf5aNGH2arLn/view?usp=drive_link',
+    'vector-print': 'https://drive.google.com/file/d/1ZPFixDy3mIbYH1xDfD1cSOxmWT39ib9U/view?usp=drive_link',
+    print: 'https://drive.google.com/file/d/1wqwqv9CffdgOru5i2jNbZE_4TO_6ZqCr/view?usp=drive_link',
+  },
+}
 
 
 // ----- Collateral and BD downloads -----
