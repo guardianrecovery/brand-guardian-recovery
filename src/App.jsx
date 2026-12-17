@@ -2789,6 +2789,7 @@ export default function App() {
             background: "rgba(8,48,69,0.95)",
             overflowY: "auto",
             paddingTop: 50,
+            paddingBottom: 116, // same clear strip as the desktop sidebar
           }}
         >
           {nav(true)}

@@ -7,7 +7,7 @@ Session-to-session handoff log. **Read this at the start of every session** (aft
 
 ## Current State (keep this section current — overwrite, don't append)
 
-**Last updated:** 2026-12-07
+**Last updated:** 2026-12-17
 
 - **Hosting:** Cloudflare Workers (static assets), Guardian Recovery account (`693ba284ff035a8f489710a0d8025f6c`), worker `brand-guardian-recovery`, custom domain `brand.guardianrecovery.com`. Config in `wrangler.jsonc`; `workers.dev` and preview URLs are off. Deploy by hand with `npm run deploy` (needs `wrangler login`). Moved off the DigitalOcean server (`159.65.217.5`) on 2026-11-25; that server is untouched and can be retired. Rollback: recreate the proxied A record `brand` → `159.65.217.5` and remove the Worker custom domain.
 - **CI/CD:** Workers Builds connected 2026-11-25 (Workers & Pages → `brand-guardian-recovery` → Settings → Builds): repo `guardianrecovery/brand-guardian-recovery`, branch `main`, root `/`, build `npm run build`, deploy `npx wrangler deploy`, build variable `NODE_VERSION=22`. Merging to `main` deploys to brand.guardianrecovery.com. Previews are on (`npx wrangler preview` for other branches), which uses build minutes; turn off in the Builds settings if unwanted.
@@ -61,7 +61,7 @@ Template — copy this for each new session:
 ### 2026-12-17 — Room for the consent and accessibility buttons in the sidebar
 **Goal:** the privacy gateway (guardianrecovery/grn-privacy-gateway) is prepared to show the consent banner on brand.guardianrecovery.com. After a choice it leaves two small buttons at the bottom left, "Privacy choices" and the accessibility button, which covered "Markdown Version" and "Review Mode".
 **Changes:**
-- `src/App.jsx` — the desktop sidebar (`NavPanel`) keeps a clear 116px strip at the bottom (a bottom border in the sidebar's dark blue; a transparent one shows the background pattern).
+- `src/App.jsx` — the desktop sidebar (`NavPanel`) keeps a clear 116px strip at the bottom (a bottom border in the sidebar's dark blue; a transparent one shows the background pattern); the phone menu overlay gets the same 116px as bottom padding.
 **Verification:** `npm run build`; in Chrome behind a local copy of the gateway, window heights 700, 900 and 1100: no sidebar item is covered.
 **Left unfinished / next steps:** merge (this deploys) only when the gateway change goes live; without it the strip is just empty space.
 
