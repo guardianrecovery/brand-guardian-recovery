@@ -58,6 +58,13 @@ Template — copy this for each new session:
 **Left unfinished / next steps:** anything the next session must pick up
 -->
 
+### 2026-12-17 — Room for the consent and accessibility buttons in the sidebar
+**Goal:** the privacy gateway (guardianrecovery/grn-privacy-gateway) is prepared to show the consent banner on brand.guardianrecovery.com. After a choice it leaves two small buttons at the bottom left, "Privacy choices" and the accessibility button, which covered "Markdown Version" and "Review Mode".
+**Changes:**
+- `src/App.jsx` — the desktop sidebar (`NavPanel`) keeps a clear 116px strip at the bottom (transparent bottom border).
+**Verification:** `npm run build`; in Chrome behind a local copy of the gateway, window heights 700, 900 and 1100: no sidebar item is covered.
+**Left unfinished / next steps:** merge (this deploys) only when the gateway change goes live; without it the strip is just empty space.
+
 ### 2026-12-07 — Master Brand icon download links; icon dropdown color
 **Goal:** Wire up downloads for the three Master Brand icons and fix their yellow format dropdowns.
 **Changes:**
