@@ -2441,7 +2441,7 @@ export default function App() {
           left: 0,
           bottom: 0,
           // Clear strip for the site-wide "Privacy choices" and accessibility buttons (bottom left), so they cover no menu item.
-          borderBottom: "116px solid transparent",
+          borderBottom: "116px solid " + C.mid,
           overflowY: "auto",
           zIndex: 100,
         });
