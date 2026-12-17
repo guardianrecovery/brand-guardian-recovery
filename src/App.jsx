@@ -2440,6 +2440,8 @@ export default function App() {
           top: 0,
           left: 0,
           bottom: 0,
+          // Clear strip for the site-wide "Privacy choices" and accessibility buttons (bottom left), so they cover no menu item.
+          borderBottom: "116px solid " + C.mid,
           overflowY: "auto",
           zIndex: 100,
         });
@@ -2787,6 +2789,7 @@ export default function App() {
             background: "rgba(8,48,69,0.95)",
             overflowY: "auto",
             paddingTop: 50,
+            paddingBottom: 116, // same clear strip as the desktop sidebar
           }}
         >
           {nav(true)}
