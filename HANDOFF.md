@@ -32,7 +32,7 @@ Session-to-session handoff log. **Read this at the start of every session** (aft
 - **Copy lives in two places.** Brand copy in `src/App.jsx` is duplicated in the downloadable `public/assets/brand-guidelines-v2.md` (served via `GUIDE_MD` in `src/links.js`). Update both when changing copy.
 
 ### In Progress
-- **Facility/state count copy edit** on branch `copy-edits-2026-12-18`: 19 locations, seven states, and Wisconsin added to the state lists. Committed locally; not pushed and no PR yet. Merging to `main` deploys to the live site.
+- Nothing open. The 2026-12-18 changes (19 locations / seven states copy, 1140px content width) were merged to `main` via branch `copy-edits-2026-12-18`.
 - See the handoff section "Executive Resources gate" at the bottom for the next task after that.
 
 ### Next Up / Backlog
@@ -58,7 +58,9 @@ Template — copy this for each new session:
 **Left unfinished / next steps:** anything the next session must pick up
 -->
 
-### 2026-12-18 — Facility count 19, state count 7
+### 2026-12-18 — Facility count 19, state count 7; content width 1140px
+**Also:** `src/App.jsx`: `<main className="mc">` now has `maxWidth: 1140`, which includes its 20px side padding. It stays left-aligned next to the sidebar (user's call; not centered). Measured at exactly 1140px in an 1800px viewport. Merged via PR from `copy-edits-2026-12-18`.
+
 **Goal:** Change the site to 19 facilities and seven states ahead of the Kenosha, WI launch in Jan 2027.
 **Changes:**
 - `src/App.jsx` and `public/assets/brand-guidelines-v2.md`:
