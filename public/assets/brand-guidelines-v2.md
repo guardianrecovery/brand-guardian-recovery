@@ -48,7 +48,7 @@ Guardian Recovery was founded in 2007 by Josh Scott, who experienced the recover
 
 What began as an adult substance use treatment program in Florida grew as the team recognized how few quality options existed. By 2019, Guardian Recovery expanded SUD offerings across multiple states. In 2021, a shift to accessibility. In 2022, Guardian Virtual launched. By 2023, Adolescent and Mental Health service lines were added. In 2025, Guardian Virtual was regionalized into state-licensed practices.
 
-Today: 18 in-person facilities across six states (Florida, New Jersey, New Hampshire, Maine, Colorado, and Texas) plus five state-licensed virtual practices. The founding conviction hasn't changed.
+Today: 19 in-person facilities across seven states (Florida, New Jersey, New Hampshire, Maine, Colorado, Texas, and Wisconsin) plus five state-licensed virtual practices. The founding conviction hasn't changed.
 
 ### Mission
 
@@ -109,7 +109,7 @@ Three words that do everything a tagline should. "Hope" names the emotional stat
 - **Confident, not boastful** — We know the quality of our care. We let our accreditation, our continuum, and our outcomes speak. We never say "the best" or "guaranteed results."
 - **Warm, not sentimental** — We care deeply and we show it. But we don't romanticize addiction or mental health. These are serious medical conditions.
 - **Direct, not aggressive** — In SUD marketing especially, urgency matters. But urgency is not pressure. "Help is available right now" is direct. "Don't wait or it could be too late" is fear-based and off-brand.
-- **Inclusive, not generic** — We serve diverse populations across six states. Our language should feel welcoming to all Clients without resorting to hollow diversity statements.
+- **Inclusive, not generic** — We serve diverse populations across seven states. Our language should feel welcoming to all Clients without resorting to hollow diversity statements.
 
 > Picture a place where you have a care team, not independent providers. Where treatment plans aren't prescribed, they're constructed to fit your unique needs. Where healing isn't about just managing symptoms, it's about transforming lives. That place is Guardian Recovery.
 
@@ -222,11 +222,11 @@ Subsequent references may use the facility name alone once Guardian Recovery con
 
 ### Boilerplate Copy
 
-**Long (100+ words).** Guardian Recovery is a national network of behavioral healthcare centers dedicated to providing compassionate, evidence-based treatment for substance use and mental health disorders. With 18 locations including virtual across six states and virtual counseling services, Guardian Recovery offers a full continuum of care from medical detox and residential treatment through partial hospitalization, intensive outpatient, and outpatient services. Our three distinct service lines ensure that every Client receives care tailored to their unique needs, goals, and circumstances. Accredited by The Joint Commission. guardianrecovery.com
+**Long (100+ words).** Guardian Recovery is a national network of behavioral healthcare centers dedicated to providing compassionate, evidence-based treatment for substance use and mental health disorders. With 19 locations including virtual across seven states and virtual counseling services, Guardian Recovery offers a full continuum of care from medical detox and residential treatment through partial hospitalization, intensive outpatient, and outpatient services. Our three distinct service lines ensure that every Client receives care tailored to their unique needs, goals, and circumstances. Accredited by The Joint Commission. guardianrecovery.com
 
-**Medium (50–75 words).** Guardian Recovery is a national behavioral healthcare network operating 18 locations including virtual across six states. We provide the full continuum of addiction and mental health care, from medical detox through outpatient, for adults and adolescents. Accredited by The Joint Commission, our evidence-based programs are built around each Client's unique needs. guardianrecovery.com
+**Medium (50–75 words).** Guardian Recovery is a national behavioral healthcare network operating 19 locations including virtual across seven states. We provide the full continuum of addiction and mental health care, from medical detox through outpatient, for adults and adolescents. Accredited by The Joint Commission, our evidence-based programs are built around each Client's unique needs. guardianrecovery.com
 
-**Short (25–35 words).** Guardian Recovery provides compassionate, evidence-based addiction and mental health treatment across 18 locations including virtual nationwide. Accredited by The Joint Commission. guardianrecovery.com
+**Short (25–35 words).** Guardian Recovery provides compassionate, evidence-based addiction and mental health treatment across 19 locations including virtual nationwide. Accredited by The Joint Commission. guardianrecovery.com
 
 ---
 
@@ -646,7 +646,7 @@ PIN-gated section. Internal and external executive materials. Confidential.
 
 ## 14. Digital Standards
 
-Guardian Recovery's digital presence spans a 75+ page website, paid search across six states, organic social, email marketing via Salesforce Marketing Cloud, and a growing telehealth presence through Guardian Virtual. Every digital touchpoint must feel like a single, consistent brand.
+Guardian Recovery's digital presence spans a 75+ page website, paid search across seven states, organic social, email marketing via Salesforce Marketing Cloud, and a growing telehealth presence through Guardian Virtual. Every digital touchpoint must feel like a single, consistent brand.
 
 ### Website
 
@@ -785,8 +785,8 @@ The single source for all brand assets, templates, and print ordering. Download 
 
 | Metric | Approved language |
 |---|---|
-| Facilities | 18 locations including virtual |
-| States | Six states (NJ, FL, ME, NH, CO, TX) |
+| Facilities | 19 locations including virtual |
+| States | Seven states (NJ, FL, ME, NH, CO, TX, WI) |
 | Service lines | Three: Adult SUD, Adult Mental Health, Adolescent |
 | Accreditation | Accredited by The Joint Commission |
 | Founded | 2007 |
