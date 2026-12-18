@@ -2801,6 +2801,7 @@ export default function App() {
         style={{
           flex: 1,
           minWidth: 0,
+          maxWidth: 1140,
           padding: "0 20px 60px",
           boxSizing: "border-box",
         }}
