@@ -2801,6 +2801,7 @@ export default function App() {
         style={{
           flex: 1,
           minWidth: 0,
+          maxWidth: 1140,
           padding: "0 20px 60px",
           boxSizing: "border-box",
         }}
@@ -2932,8 +2933,8 @@ export default function App() {
             Guardian Virtual was regionalized into state-licensed practices.
           </P>
           <P>
-            Today: 18 in-person facilities across six states (Florida, New
-            Jersey, New Hampshire, Maine, Colorado, and Texas) plus five
+            Today: 19 in-person facilities across seven states (Florida, New
+            Jersey, New Hampshire, Maine, Colorado, Texas, and Wisconsin) plus five
             state-licensed virtual practices. The founding conviction hasn't
             changed.
           </P>
@@ -3178,7 +3179,7 @@ export default function App() {
             could be too late" is fear-based and off-brand.
           </Cd>
           <Cd t="Inclusive, not generic">
-            We serve diverse populations across six states. Our language should
+            We serve diverse populations across seven states. Our language should
             feel welcoming to all Clients without resorting to hollow diversity
             statements.
           </Cd>
@@ -3510,8 +3511,8 @@ export default function App() {
           <Cd t="Long (100+ words)">
             Guardian Recovery is a national network of behavioral healthcare
             centers dedicated to providing compassionate, evidence-based
-            treatment for substance use and mental health disorders. With 18
-            locations including virtual across six states and virtual counseling
+            treatment for substance use and mental health disorders. With 19
+            locations including virtual across seven states and virtual counseling
             services, Guardian Recovery offers a full continuum of care from
             medical detox and residential treatment through partial
             hospitalization, intensive outpatient, and outpatient services. Our
@@ -3521,7 +3522,7 @@ export default function App() {
           </Cd>
           <Cd t="Medium (50-75 words)">
             Guardian Recovery is a national behavioral healthcare network
-            operating 18 locations including virtual across six states. We
+            operating 19 locations including virtual across seven states. We
             provide the full continuum of addiction and mental health care, from
             medical detox through outpatient, for adults and adolescents.
             Accredited by The Joint Commission, our evidence-based programs are
@@ -3529,7 +3530,7 @@ export default function App() {
           </Cd>
           <Cd t="Short (25-35 words)">
             Guardian Recovery provides compassionate, evidence-based addiction
-            and mental health treatment across 18 locations including virtual
+            and mental health treatment across 19 locations including virtual
             nationwide. Accredited by The Joint Commission. guardianrecovery.com
           </Cd>
         </Sec>
@@ -5473,7 +5474,7 @@ export default function App() {
         <Sec id="dig" pn="III" t="Digital Standards">
           <P>
             Guardian Recovery's digital presence spans a 75+ page website, paid
-            search across six states, organic social, email marketing via
+            search across seven states, organic social, email marketing via
             Salesforce Marketing Cloud, and a growing telehealth presence
             through Guardian Virtual. Every digital touchpoint must feel like a
             single, consistent brand.
@@ -5920,8 +5921,8 @@ export default function App() {
           <Tb
             h={["Metric", "Approved language"]}
             r={[
-              ["Facilities", "18 locations including virtual"],
-              ["States", "Six states (NJ, FL, ME, NH, CO, TX)"],
+              ["Facilities", "19 locations including virtual"],
+              ["States", "Seven states (NJ, FL, ME, NH, CO, TX, WI)"],
               [
                 "Service lines",
                 "Three: Adult SUD, Adult Mental Health, Adolescent",
