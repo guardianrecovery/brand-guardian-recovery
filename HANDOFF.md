@@ -7,7 +7,7 @@ Session-to-session handoff log. **Read this at the start of every session** (aft
 
 ## Current State (keep this section current — overwrite, don't append)
 
-**Last updated:** 2026-12-17
+**Last updated:** 2026-12-18
 
 - **Hosting:** Cloudflare Workers (static assets), Guardian Recovery account (`693ba284ff035a8f489710a0d8025f6c`), worker `brand-guardian-recovery`, custom domain `brand.guardianrecovery.com`. Config in `wrangler.jsonc`; `workers.dev` and preview URLs are off. Deploy by hand with `npm run deploy` (needs `wrangler login`). Moved off the DigitalOcean server (`159.65.217.5`) on 2026-11-25; that server is untouched and can be retired. Rollback: recreate the proxied A record `brand` → `159.65.217.5` and remove the Worker custom domain.
 - **CI/CD:** Workers Builds connected 2026-11-25 (Workers & Pages → `brand-guardian-recovery` → Settings → Builds): repo `guardianrecovery/brand-guardian-recovery`, branch `main`, root `/`, build `npm run build`, deploy `npx wrangler deploy`, build variable `NODE_VERSION=22`. Merging to `main` deploys to brand.guardianrecovery.com. Previews are on (`npx wrangler preview` for other branches), which uses build minutes; turn off in the Builds settings if unwanted.
@@ -32,7 +32,7 @@ Session-to-session handoff log. **Read this at the start of every session** (aft
 - **Copy lives in two places.** Brand copy in `src/App.jsx` is duplicated in the downloadable `public/assets/brand-guidelines-v2.md` (served via `GUIDE_MD` in `src/links.js`). Update both when changing copy.
 
 ### In Progress
-- **Master Brand icon links** on branch `ui-edits-2026-12-01` — PR opened 2026-12-07 (the earlier PR #14 from this branch is merged). Merging deploys to the live site. See session log.
+- **Facility/state count copy edit** on branch `copy-edits-2026-12-18`: 19 locations, seven states, and Wisconsin added to the state lists. Committed locally; not pushed and no PR yet. Merging to `main` deploys to the live site.
 - See the handoff section "Executive Resources gate" at the bottom for the next task after that.
 
 ### Next Up / Backlog
@@ -40,7 +40,7 @@ Session-to-session handoff log. **Read this at the start of every session** (aft
 - **Service line icon artwork.** Tiles are hidden behind `SHOW_SERVICE_LINE_ICONS = false` in `src/App.jsx`. When real icons exist: replace the files in `src/assets/icons/` (`icon-sud`, `icon-mh`, `icon-adol`, `icon-virtual`), set the flag to `true`, restore the icon list in `brand-guidelines-v2.md`, and consider darkening the Mental Health / Adolescent tile titles (low contrast).
 
 ### Open Questions / Decisions Pending
-- **18th location / state count:** Kenosha, WI ("GR - Wisconsin") was added to `FACS` and `REGIONS` on 2026-12-01 (user's call). Still missing: Wisconsin logo files (`fac-wisconsin*.svg`; the lockup card shows a text placeholder), letterhead links, `brand-guidelines-v2.md` facility lists, and whether "six states" becomes seven.
+- **Wisconsin rollout (Kenosha launches Jan 2027):** The site copy now says 19 locations across seven states (2026-12-18, user's call). Still missing: Wisconsin logo files (`fac-wisconsin*.svg`; the lockup card shows a text placeholder), letterhead links, and the `brand-guidelines-v2.md` facility lists. Open wording questions: (1) the Brand Story says "19 *in-person* facilities" but the boilerplates say "19 locations *including virtual*". This mismatch was already there at 18. (2) "Paid search across seven states" was changed for consistency, but Wisconsin hasn't launched yet.
 
 ---
 
@@ -57,6 +57,17 @@ Template — copy this for each new session:
 **Verification:** lint / build / browser check results
 **Left unfinished / next steps:** anything the next session must pick up
 -->
+
+### 2026-12-18 — Facility count 19, state count 7
+**Goal:** Change the site to 19 facilities and seven states ahead of the Kenosha, WI launch in Jan 2027.
+**Changes:**
+- `src/App.jsx` and `public/assets/brand-guidelines-v2.md`:
+  - 18 → 19 in the Brand Story, the long/medium/short boilerplates and the Executive Resources facts table.
+  - "Six states" → "seven states" in the Brand Story, Voice ("Inclusive, not generic"), the boilerplates, Digital (paid search) and the facts table.
+  - Wisconsin / WI added to the state lists.
+**Decisions:** The virtual counts ("five states", "five state-licensed virtual practices") were left as they are: they count virtual licensing, not facility states.
+**Verification:** `npm run build` passes. On the dev server the page text has no "18 locations", "18 in-person" or "six states", and the new lines render.
+**Left unfinished / next steps:** Push the branch and open a PR. Settle the wording questions under Open Questions.
 
 ### 2026-12-17 — Room for the consent and accessibility buttons in the sidebar
 **Goal:** the privacy gateway (guardianrecovery/grn-privacy-gateway) is prepared to show the consent banner on brand.guardianrecovery.com. After a choice it leaves two small buttons at the bottom left, "Privacy choices" and the accessibility button, which covered "Markdown Version" and "Review Mode".
